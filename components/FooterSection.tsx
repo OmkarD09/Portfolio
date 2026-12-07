@@ -39,10 +39,10 @@ export function FooterSection() {
           <div className="flex flex-col gap-2 pt-2">
             <span className="text-xs text-taupe-muted font-medium">DIRECT CHANNEL</span>
             <a
-              href="mailto:dhakaneomkar009@gmail.com"
+              href="mailto:omkardhakane09@gmail.com"
               className="text-xl sm:text-2xl font-display font-bold text-warm-ivory hover:text-electric-apricot transition-colors duration-200 self-start"
             >
-              dhakaneomkar009@gmail.com
+              omkardhakane09@gmail.com
             </a>
           </div>
         </div>
