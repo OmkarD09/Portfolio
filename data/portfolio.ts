@@ -71,6 +71,8 @@ export const OWNER = {
   githubUrl: 'https://github.com/OmkarD09',
   linkedinUrl: 'https://linkedin.com/in/omkardhakane',
   xUrl: 'https://x.com/OmkarD09',
+  instagramUrl: 'https://www.instagram.com/heyrakmo/',
+  instagramHandle: 'heyrakmo',
   publicReposCount: 32,
   verifiedDate: 'December 2026',
   heroSummary:

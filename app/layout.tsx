@@ -75,6 +75,7 @@ export default function RootLayout({
       'https://github.com/OmkarD09',
       'https://linkedin.com/in/omkardhakane',
       'https://x.com/OmkarD09',
+      'https://www.instagram.com/heyrakmo/',
     ],
   };
 

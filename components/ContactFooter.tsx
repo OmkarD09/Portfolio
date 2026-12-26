@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { OPEN_SOURCE, OWNER } from '@/data/portfolio';
-import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/BrandIcons';
+import { GitHubIcon, InstagramIcon, LinkedInIcon, XIcon } from '@/components/BrandIcons';
 
 export function ContactFooter() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -178,6 +178,17 @@ export function ContactFooter() {
                 >
                   <XIcon className="w-4 h-4 shrink-0" />
                   <span translate="no">X / @{OWNER.handle}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={OWNER.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-lime transition-colors duration-200"
+                >
+                  <InstagramIcon className="w-4 h-4 shrink-0" />
+                  <span translate="no">Instagram / @{OWNER.instagramHandle}</span>
                 </a>
               </li>
             </ul>
