@@ -1,111 +1,246 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Terminal, Menu, X } from 'lucide-react';
-import { durations, easings } from '@/lib/motion';
+import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
+import { OWNER } from '@/data/portfolio';
+import { usePortfolio } from '@/components/PortfolioContext';
+import { motionTokens } from '@/lib/motion';
+
+type ChapterTheme = 'carbon' | 'charcoal' | 'lime';
+
+const THEME_MAP: Record<
+  ChapterTheme,
+  { bg: string; ink: string; muted: string; ctaBg: string; ctaInk: string }
+> = {
+  carbon: {
+    bg: '#0E0F10',
+    ink: '#F2F4EF',
+    muted: '#9BA19B',
+    ctaBg: '#C8F169',
+    ctaInk: '#0E0F10',
+  },
+  charcoal: {
+    bg: '#17191C',
+    ink: '#F2F4EF',
+    muted: '#9BA19B',
+    ctaBg: '#C8F169',
+    ctaInk: '#0E0F10',
+  },
+  lime: {
+    bg: '#C8F169',
+    ink: '#0E0F10',
+    muted: '#171C0B',
+    ctaBg: '#0E0F10',
+    ctaInk: '#F2F4EF',
+  },
+};
+
+const NAV_LINKS = [
+  { href: '#work', label: 'Work' },
+  { href: '#open-source', label: 'Open Source' },
+  { href: '#achievements', label: 'Achievements' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#education', label: 'Education' },
+] as const;
 
 export function Navigation() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const { setPaletteOpen } = usePortfolio();
+  const [chapter, setChapter] = useState<ChapterTheme>('carbon');
+  const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const navLinks = [
-    { href: '#projects', label: 'Showcase' },
-    { href: '#architecture', label: 'Capabilities' },
-    { href: '#ethos', label: 'Principles' },
-  ];
+  useEffect(() => {
+    let ticking = false;
+
+    const updateChapter = () => {
+      ticking = false;
+      const probeY = 42;
+      const sections = document.querySelectorAll<HTMLElement>('[data-chapter]');
+      let found: ChapterTheme = 'carbon';
+
+      for (const el of sections) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          const val = el.dataset.chapter as ChapterTheme | undefined;
+          if (val && val in THEME_MAP) {
+            found = val;
+          }
+          break;
+        }
+      }
+
+      setChapter((prev) => (prev === found ? prev : found));
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateChapter);
+      }
+    };
+
+    updateChapter();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileOpen]);
+
+  const theme = THEME_MAP[chapter];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-obsidian">
-      <div className="max-w-7xl 2xl:max-w-[1400px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
-        <Link
-          href="/"
-          className="group flex items-center gap-3 text-warm-ivory font-display font-bold text-xl tracking-tight hover:text-electric-apricot transition-colors duration-200"
+    <header
+      className="fixed top-0 inset-x-0 z-50 transition-[background-color,color] duration-300"
+      style={{ backgroundColor: theme.bg, color: theme.ink }}
+    >
+      <div className="w-full px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+        <a
+          href="#top"
+          translate="no"
+          className="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-[-0.03em] leading-none hover:opacity-80 transition-opacity duration-200 whitespace-nowrap"
+          style={{ color: theme.ink }}
         >
-          <div className="w-8 h-8 rounded bg-organic-olive flex items-center justify-center text-warm-ivory transition-transform duration-200 group-hover:scale-105">
-            <Terminal className="w-4 h-4 text-electric-apricot" />
-          </div>
-          <span>omkar.dev</span>
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <nav aria-label="Primary Navigation" className="flex items-center gap-4 sm:gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="group relative hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-natural-taupe hover:text-warm-ivory transition-colors duration-200 py-1"
-            >
-              <span>{link.label}</span>
-              <span className="w-1 h-1 rounded-full bg-electric-apricot opacity-0 group-hover:opacity-100 transition-opacity" />
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="group hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-obsidian bg-warm-ivory hover:bg-electric-apricot px-4 py-2 rounded-sm transition-colors duration-200 active:scale-[0.98]"
+          <span
+            aria-hidden="true"
+            className="w-4 h-4 relative inline-block shrink-0"
           >
-            <span>Connect</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+            <span
+              className="absolute top-0 left-0 w-2.5 h-2.5"
+              style={{ backgroundColor: chapter === 'lime' ? '#0E0F10' : '#C8F169' }}
+            />
+            <span
+              className="absolute bottom-0 right-0 w-2.5 h-2.5"
+              style={{ backgroundColor: chapter === 'lime' ? '#F2F4EF' : '#F2F4EF' }}
+            />
+          </span>
+          <span>{OWNER.brand}</span>
+        </a>
 
-          {/* Mobile Menu Hamburger Toggle */}
+        <nav aria-label="Primary Navigation" className="flex items-center gap-4 xl:gap-7">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-7">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium leading-none hover:opacity-100 transition-opacity duration-200 whitespace-nowrap"
+                style={{ color: theme.muted }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
           <button
             type="button"
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded text-warm-ivory hover:text-electric-apricot hover:bg-soft-charcoal transition-colors cursor-pointer"
-            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-navigation"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Open command search (Command K)"
+            className="hidden sm:inline-flex items-center gap-2 px-3 py-2 text-sm font-medium leading-none hover:opacity-75 transition-opacity duration-200 cursor-pointer whitespace-nowrap"
+            style={{ color: theme.ink }}
           >
-            {isMobileMenuOpen ? (
-              <X className="w-5 h-5 text-electric-apricot" />
+            <Search className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span className="hidden xl:inline">⌘&nbsp;K</span>
+          </button>
+
+          <a
+            href="#contact"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-bold leading-none hover:opacity-85 transition-opacity duration-200 active:scale-[0.98] whitespace-nowrap"
+            style={{ backgroundColor: theme.ctaBg, color: theme.ctaInk }}
+          >
+            <span>Connect</span>
+            <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 cursor-pointer hover:opacity-80 transition-opacity duration-200"
+            style={{ color: theme.ink }}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-panel"
+          >
+            {mobileOpen ? (
+              <X className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
             ) : (
-              <Menu className="w-5 h-5" />
+              <Menu className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
             )}
           </button>
         </nav>
       </div>
 
-      {/* Mobile Navigation Dropdown with Animated Height & Opacity */}
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {mobileOpen ? (
           <motion.div
-            id="mobile-navigation"
+            id="mobile-nav-panel"
             role="region"
             aria-label="Mobile Navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{
-              duration: prefersReducedMotion ? 0 : durations.swift,
-              ease: easings.editorial,
+              duration: prefersReducedMotion ? 0.01 : motionTokens.duration.fast,
+              ease: motionTokens.easing.editorial,
             }}
-            className="md:hidden bg-soft-charcoal px-6 py-6 flex flex-col gap-4 overflow-hidden"
+            className="lg:hidden px-5 pb-8 pt-4 flex flex-col gap-4"
+            style={{ backgroundColor: theme.bg, color: theme.ink }}
           >
             <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-medium text-warm-ivory hover:text-electric-apricot py-2.5 transition-colors"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-2xl font-bold tracking-[-0.02em] py-2 hover:opacity-75 transition-opacity duration-200"
+                  style={{ color: theme.ink }}
                 >
                   {link.label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setPaletteOpen(true);
+                }}
+                className="text-left text-2xl font-bold tracking-[-0.02em] py-2 cursor-pointer hover:opacity-75 transition-opacity duration-200"
+                style={{ color: theme.muted }}
+              >
+                Search
+              </button>
             </div>
-
             <a
               href="#contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-semibold text-obsidian bg-warm-ivory hover:bg-electric-apricot px-4 py-3 rounded-sm transition-colors active:scale-[0.98]"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-flex items-center justify-between px-5 py-4 text-base font-bold"
+              style={{ backgroundColor: theme.ctaBg, color: theme.ctaInk }}
             >
-              <span>Connect &amp; Collaborate</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <span>Connect</span>
+              <ArrowUpRight className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
             </a>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
     </header>
   );

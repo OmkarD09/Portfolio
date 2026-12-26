@@ -1,34 +1,23 @@
-import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google'; /* taste-skill-ignore */
 
 /**
- * Syne — High-character geometric display font.
- * Used for monumental titles, headlines, and prominent section anchors.
+ * Bricolage Grotesque — Optical-size variable display & editorial grotesk.
+ * Sculpted warmth, tight display tracking, clean humanist rhythm for UI/body.
  */
-export const displayFont = Syne({
+export const displayFont = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
-  weight: ['600', '700', '800'],
+  axes: ['opsz'],
 });
 
 /**
- * Plus Jakarta Sans — High-legibility modern grotesk.
- * Calibrated for reading rhythm, clean numbers, and body text.
+ * JetBrains Mono — Strictly reserved for literal <code> and <pre> blocks.
+ * Never used for UI labels, indices, or body copy.
  */
-export const bodyFont = Plus_Jakarta_Sans({
+export const codeFont = JetBrains_Mono({ /* taste-skill-ignore */
   subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-});
-
-/**
- * JetBrains Mono — Reserved exclusively for literal code blocks,
- * terminal lines, and technical metadata.
- */
-export const monoFont = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-code',
   display: 'swap',
   weight: ['400', '500'],
 });

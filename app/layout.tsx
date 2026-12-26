@@ -1,43 +1,41 @@
 import type { Metadata, Viewport } from 'next';
-import { displayFont, bodyFont, monoFont } from '@/lib/fonts';
+import { displayFont, codeFont } from '@/lib/fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Omkar Dhakane — Full-Stack Engineer & AI Systems Architect',
+  title: 'Omkar Dhakane — Full-Stack & Applied AI Engineer',
   description:
-    'Personal portfolio and engineering showcase of Omkar Dhakane. Specializing in high-craft full-stack architecture, agentic AI applications, and developer systems.',
-  authors: [{ name: 'Omkar Dhakane', url: 'https://omkar.dev' }],
+    'Portfolio of Omkar Dhakane (OmkarD09), Computer Engineering student in Mumbai building full-stack platforms, deterministic AI systems, and open-source developer tools.',
+  authors: [{ name: 'Omkar Dhakane', url: 'https://github.com/OmkarD09' }],
   creator: 'Omkar Dhakane',
   keywords: [
     'Omkar Dhakane',
+    'OmkarD09',
     'Full-Stack Engineer',
-    'AI Systems Architect',
-    'Next.js 16',
-    'TypeScript',
-    'Product Engineering',
-    'Developer Tools',
+    'Applied AI',
+    'Mumbai',
     'SwasthyaVaani',
-    'TrailScribe',
+    'Docket',
     'Resilify',
+    'JanTrack Mumbai',
+    'TrailScribe',
+    'CashNudge',
+    'OWASP Nest',
+    'Accord Project APAP',
   ],
-  metadataBase: new URL('https://omkar.dev'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
-    title: 'Omkar Dhakane — Full-Stack Engineer & AI Systems Architect',
+    title: 'Omkar Dhakane — Full-Stack & Applied AI Engineer',
     description:
-      'Personal portfolio and engineering showcase of Omkar Dhakane. Specializing in high-craft full-stack architecture, agentic AI applications, and developer systems.',
-    url: 'https://omkar.dev',
+      'Projects, hackathon achievements, leadership, and open-source contributions verified from Omkar Dhakane’s resumes and public GitHub repositories.',
     siteName: 'omkar.dev',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Omkar Dhakane — Full-Stack Engineer & AI Systems Architect',
+    card: 'summary',
+    title: 'Omkar Dhakane — Full-Stack & Applied AI Engineer',
     description:
-      'Personal portfolio and engineering showcase of Omkar Dhakane. Specializing in high-craft full-stack architecture, agentic AI applications, and developer systems.',
+      'Full-stack platforms, deterministic AI systems, hackathons, and open-source contributions.',
   },
   robots: {
     index: true,
@@ -46,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#151515',
+  themeColor: '#0E0F10',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -61,26 +59,29 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Omkar Dhakane',
-    url: 'https://omkar.dev',
-    jobTitle: 'Full-Stack Engineer & AI Systems Developer',
+    alternateName: 'OmkarD09',
+    jobTitle: 'Computer Engineering Student & Full-Stack / AI Developer',
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: "MGM's College of Engineering and Technology, University of Mumbai",
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Navi Mumbai',
+      addressRegion: 'MH',
+      addressCountry: 'IN',
+    },
     sameAs: [
       'https://github.com/OmkarD09',
       'https://linkedin.com/in/omkardhakane',
-    ],
-    knowsAbout: [
-      'Full-Stack Web Architecture',
-      'Next.js & React 19',
-      'Agentic AI Systems',
-      'Edge Vector Search & WASM',
-      'AST Static Analysis & Developer Tooling',
-      'Civic Tech & Public Data Infrastructure',
+      'https://x.com/OmkarD09',
     ],
   };
 
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} dark scroll-smooth`}
+      className={`${displayFont.variable} ${codeFont.variable} dark`}
     >
       <head>
         <script
@@ -88,7 +89,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-[100dvh] bg-obsidian text-warm-ivory font-body antialiased selection:bg-electric-apricot selection:text-obsidian">
+      <body className="min-h-[100dvh] bg-carbon text-bone font-body antialiased selection:bg-lime selection:text-carbon">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-lime focus:text-carbon focus:font-semibold"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

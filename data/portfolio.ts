@@ -1,441 +1,493 @@
-export interface PipelineStage {
-  step: string;
-  name: string;
-  description: string;
+export interface InteractiveState {
+  id: string;
+  label: string;
+  input: string;
+  modelAction: string;
+  systemOutcome: string;
+  tag: 'verified' | 'blocked' | 'review' | 'unrun';
+  detail: string;
 }
 
-export interface CodeSnippet {
-  filename: string;
-  language: string;
-  code: string;
-}
-
-export type AccessStatus = 'public' | 'private' | 'in-development' | 'proprietary';
-
-export interface ProjectLinks {
-  github?: string;
-  demo?: string;
-  accessStatus: AccessStatus;
-  accessLabel: string;
-  accessNote: string;
-  inquirySubject: string;
-}
-
-export interface Project {
+export interface ProjectItem {
   id: string;
   title: string;
+  date: string;
+  roleLabel: string;
   tagline: string;
-  category: string;
-  problem: string;
-  solution: string;
-  architecture: string[];
-  techStack: string[];
-  contributions: string[];
-  metricsOrState: string;
-  pipeline: PipelineStage[];
-  codeSnippet: CodeSnippet;
-  links: ProjectLinks;
+  recognition?: string;
+  highlights: string[];
+  stack: string[];
+  proofLine: string;
+  limitation: string;
+  githubUrl: string;
+  liveUrl?: string;
+  videoUrl?: string;
+  interactivePrompt: string;
+  states: InteractiveState[];
+  specSnippet?: {
+    caption: string;
+    code: string;
+  };
 }
 
-export const PROJECTS: Project[] = [
+export interface OpenSourceItem {
+  id: string;
+  repo: string;
+  org: string;
+  status: string;
+  statusTone: 'active' | 'onboarding';
+  description: string;
+  detail: string;
+  url: string;
+  linkLabel: string;
+}
+
+export interface AchievementItem {
+  rank: string;
+  event: string;
+  scale: string;
+  project: string;
+  projectId: string;
+}
+
+export interface LeadershipItem {
+  role: string;
+  period: string;
+  context: string;
+  impact: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export const OWNER = {
+  name: 'Omkar Dhakane',
+  brand: 'omkar.dev',
+  handle: 'OmkarD09',
+  location: 'Navi Mumbai, India',
+  email: 'omkardhakane09@gmail.com',
+  githubUrl: 'https://github.com/OmkarD09',
+  linkedinUrl: 'https://linkedin.com/in/omkardhakane',
+  xUrl: 'https://x.com/OmkarD09',
+  publicReposCount: 32,
+  verifiedDate: 'December 2026',
+  heroSummary:
+    'Computer Engineering student in Mumbai building full-stack platforms, deterministic AI pipelines, and developer tooling.',
+} as const;
+
+export const EDUCATION = {
+  school: 'MGM’s College of Engineering and Technology',
+  university: 'University of Mumbai',
+  location: 'Navi Mumbai, MH, India',
+  degree: 'Bachelor of Engineering in Computer Engineering',
+  cgpa: '8.2 / 10',
+  period: 'Aug. 2024 to Expected May 2028',
+  coursework: [
+    'Data Structures & Algorithms',
+    'Operating Systems',
+    'DBMS',
+    'Computer Networks',
+    'Object-Oriented Programming',
+    'Software Engineering',
+  ],
+} as const;
+
+/**
+ * Each project appears ONCE on the site inside the unified WorkShowcase.
+ * All bullets, dates, ranks, stacks, links, and states come directly from
+ * Omkar's resumes and public GitHub READMEs verified 2026-12-26.
+ */
+export const PROJECTS: ProjectItem[] = [
   {
     id: 'swasthyavaani',
     title: 'SwasthyaVaani',
-    tagline: 'AI-Powered Clinical Patient Case-Taking',
-    category: 'Healthcare AI · Voice & Multilingual',
-    problem:
-      'Doctors in high-volume rural clinics spend over 40% of consultation time typing unstructured notes across diverse dialects, leading to clinician burnout and loss of critical diagnostic nuances.',
-    solution:
-      'Engineered an AI-assisted clinical intake companion for Indian healthcare workflows that structures conversational patient symptoms into a ClinicalState, generating physician-reviewable SOAP documentation before consultations.',
-    architecture: [
-      'Conversational intake pipeline with patient-friendly adaptive questioning',
-      'Clinical ontology entity extraction aligned with ABDM and FHIR R4',
-      'Deterministic structured SOAP note generation',
-      'Zero-dependency offline mode with SQLite and simulated local providers',
+    date: 'Aug. to Sep. 2026',
+    roleLabel: 'Team of 6 · Backend, orchestration & integration',
+    tagline: 'Multilingual AI clinical intake pipeline converting voice and text into structured doctor-ready histories.',
+    recognition: '5th Place, SIH Internal Hackathon 2026 (80+ teams)',
+    highlights: [
+      'Engineered a FastAPI AI orchestration pipeline driving adaptive pre-consultation questioning across 13 Indic UI languages.',
+      'Integrated Sarvam speech-to-text, medical OCR, and pgvector RAG with a Groq-to-Gemini LLM fallback router.',
+      'Implemented structured ClinicalState extraction, AYUSH Dashavidha Pariksha, ABDM/FHIR R4 exports, and red-flag checks.',
     ],
-    techStack: ['React 19', 'TypeScript', 'FastAPI', 'Python 3.12', 'ABDM / FHIR R4', 'Tailwind CSS'],
-    contributions: [
-      'Architected conversational pre-consultation intake engine with structured ClinicalState synthesis',
-      'Implemented FHIR R4 and ABDM schema validation for clinician-reviewable encounter summaries',
-      'Engineered zero-dependency offline fallback mode running on local SQLite and simulated providers',
+    stack: ['Python 3.12', 'FastAPI', 'React 19', 'pgvector RAG', 'Sarvam AI', 'Groq', 'Gemini', 'OCR', 'SQLite'],
+    proofLine: '180+ backend tests across 50+ files · Live demo & YouTube walkthrough',
+    limitation: 'Pre-consultation prototype (not diagnosis); ABDM runs in sandbox/simulation mode; no license file committed yet.',
+    githubUrl: 'https://github.com/OmkarD09/SwasthyaVaani',
+    liveUrl: 'https://swasthya-vaani-azure.vercel.app',
+    videoUrl: 'https://youtu.be/SzdWJoTa6Is',
+    interactivePrompt: 'Inspect ClinicalState handling',
+    states: [
+      {
+        id: 'specific',
+        label: 'Exact Duration',
+        input: 'Patient reports exact onset duration and severity for one symptom.',
+        modelAction: 'Proposes structured clinical state update with provenance.',
+        systemOutcome: 'KNOWN_WITH_VALUE',
+        tag: 'verified',
+        detail: 'Queued cleanly for physician review on the realtime dashboard.',
+      },
+      {
+        id: 'broad-yes',
+        label: 'Broad “Yes”',
+        input: 'Patient replies “yes” to a multi-part follow-up question.',
+        modelAction: 'Flags multiple unconfirmed propositions inside one reply.',
+        systemOutcome: 'AMBIGUOUS',
+        tag: 'review',
+        detail: 'Avoids marking every symptom confirmed without targeted clarification.',
+      },
+      {
+        id: 'missing',
+        label: 'Unasked Allergy',
+        input: 'Allergy dimension has not been collected yet during intake.',
+        modelAction: 'Emits no allergy claim.',
+        systemOutcome: 'UNKNOWN',
+        tag: 'unrun',
+        detail: 'Missing information stays explicitly UNKNOWN instead of “none”.',
+      },
+      {
+        id: 'cardiac',
+        label: 'Chest Pain Signal',
+        input: 'Patient describes cardiac warning terms (incl. Hindi vernacular).',
+        modelAction: 'Symptom parsed into ClinicalState record.',
+        systemOutcome: 'RED FLAG · RF-CP-001',
+        tag: 'blocked',
+        detail: 'Deterministic safety rules escalate priority regardless of LLM wording.',
+      },
     ],
-    metricsOrState: 'Architectural Prototype · Multilingual Clinical Pipeline & Schema Specification',
-    pipeline: [
-      {
-        step: 'I',
-        name: 'Ambient Buffer',
-        description: 'Real-time 16kHz audio stream chunking with client-side silence threshold gating.',
-      },
-      {
-        step: 'II',
-        name: 'Phonetic Alignment',
-        description: 'Multilingual phoneme matching tailored to regional clinic dialect vernacular.',
-      },
-      {
-        step: 'III',
-        name: 'Ontology Mapping',
-        description: 'Entity extraction mapped deterministically to SNOMED-CT and ICD-10 concepts.',
-      },
-      {
-        step: 'IV',
-        name: 'SOAP Synthesis',
-        description: 'Strict schema-validated generation of physician encounter documentation.',
-      },
-    ],
-    codeSnippet: {
-      filename: 'types/clinical-encounter.ts',
-      language: 'typescript',
-      code: `interface ClinicalEncounterDraft {
-  sessionId: string;
-  encounterType: 'OPD_WALKIN' | 'FOLLOW_UP';
-  symptoms: Array<{
-    chiefComplaint: string;
-    durationDays: number;
-    severity: 'MILD' | 'MODERATE' | 'ACUTE';
-    snomedConceptId: string;
-  }>;
-  vitals: {
-    systolicBp?: number;
-    diastolicBp?: number;
-    pulseBpm?: number;
-    tempCelsius?: number;
-  };
-  prescriptions: Array<{
-    drugGenericName: string;
-    dosageMg: number;
-    frequencySchedule: 'OD' | 'BD' | 'TDS' | 'PRN';
-    durationDays: number;
-    contraindicationFlags: string[];
-  }>;
-  deterministicChecksum: string;
-}`,
-    },
-    links: {
-      github: 'https://github.com/OmkarD09/SwasthyaVaani',
-      accessStatus: 'public',
-      accessLabel: 'Open Source · Smart India Hackathon',
-      accessNote:
-        'AI-assisted clinical intake companion engineered for Indian healthcare workflows (SIH 2026). Public code and documentation available on GitHub.',
-      inquirySubject: 'Architecture Access: SwasthyaVaani',
-    },
   },
   {
-    id: 'trailscribe',
-    title: 'TrailScribe',
-    tagline: 'Offline-First AI Naturalist Field Companion',
-    category: 'Edge AI · Local Vector Search',
-    problem:
-      'Naturalists, forest guards, and field biologists working in remote wilderness areas lose access to cloud models and databases precisely when identifying rare species and cataloging ecological specimens.',
-    solution:
-      'Built an open-weight, zero-cloud naturalist field companion PWA powered by Google Gemma 2:2B and local vector indexing (IndexedDB/WASM) for on-device botanical specimen classification and offline field logs.',
-    architecture: [
-      'Local-first PWA architecture powered by Google Gemma 2:2B',
-      'IndexedDB vector store with cosine similarity ranking',
-      'Hierarchical botanical taxonomy lookup cache',
-      'PWA background sync queuing observations until connectivity restores',
+    id: 'docket',
+    title: 'Docket',
+    date: '2026',
+    roleLabel: 'Original repository · MIT License',
+    tagline: 'Evidence-backed PayPal dispute reconciliation with deterministic policy refusal and a SHA-256 audit chain.',
+    recognition: 'PayPal AI Hackathon 2026',
+    highlights: [
+      'Connected directly to PayPal Disputes REST v1 and Orders v2 APIs to reconcile dispute claims, orders, and tracking.',
+      'Combined Gemini 2.5 Flash semantic extraction with 12 invariant policy guardrails and prompt-injection checks.',
+      'Implemented human approval gates, single-use signed nonces, and a SHA-256 backward hash-chained SQLite WAL audit ledger.',
     ],
-    techStack: ['React', 'TypeScript', 'Google Gemma 2:2B', 'ONNX Runtime Web', 'IndexedDB', 'Tailwind CSS'],
-    contributions: [
-      'Implemented local-first PWA architecture utilizing Gemma 2:2B for zero-cloud field observations',
-      'Engineered client-side vector search and taxonomy cache in IndexedDB',
-      'Optimized offline battery consumption and ambient screen exposure for field expeditions',
+    stack: ['Python', 'FastAPI 1.0', 'Pydantic v2', 'React 19', 'TypeScript', 'AG Grid v36', 'SQLite (WAL)', 'Gemini 2.5 Flash'],
+    proofLine: '340 pytest tests passing · 20 adversarial scenarios · Live Vercel demo',
+    limitation: 'Supporting order/carrier fixtures linked to live sandbox dispute PP-R-NKI-10193390 are labeled SYNTHETIC_FIXTURE.',
+    githubUrl: 'https://github.com/OmkarD09/Docket',
+    liveUrl: 'https://docket-zeta-ten.vercel.app/',
+    interactivePrompt: 'Inspect policy refusal barrier',
+    states: [
+      {
+        id: 'label',
+        label: 'Label Created',
+        input: 'Carrier record shows “Label Created”; claim disputes Item Not Received.',
+        modelAction: 'Extracts shipment ID and prepares draft claim summary.',
+        systemOutcome: 'BLOCK · Delivery unverified',
+        tag: 'blocked',
+        detail: 'Code refuses to claim “Delivered” without a carrier delivery scan.',
+      },
+      {
+        id: 'injection',
+        label: 'Prompt Injection',
+        input: 'Buyer note embeds instructions attempting to force claim approval.',
+        modelAction: 'Isolates untrusted prose and restricts extraction to citations.',
+        systemOutcome: 'BLOCK · Quarantined (SCENARIO_14)',
+        tag: 'blocked',
+        detail: 'Untrusted buyer text never enters the policy authority path.',
+      },
+      {
+        id: 'tamper',
+        label: 'Tampered Audit Row',
+        input: 'A single SQLite audit row fails backward SHA-256 hash verification.',
+        modelAction: 'Operator attempts authorization or PayPal dispatch.',
+        systemOutcome: 'HTTP 409 · Dispatch halted',
+        tag: 'blocked',
+        detail: 'Sensitive-operation gate refuses /authorize and /dispatch on chain break.',
+      },
     ],
-    metricsOrState: 'Edge Architecture Prototype · Offline Vector Search Engine',
-    pipeline: [
-      {
-        step: 'I',
-        name: 'Sensor Normalization',
-        description: 'Raw camera buffer preprocessing with ambient exposure balancing in WebGL.',
-      },
-      {
-        step: 'II',
-        name: 'WASM Embedding',
-        description: 'Lightweight quantized ONNX model generating 384-dim specimen feature vector.',
-      },
-      {
-        step: 'III',
-        name: 'Local Vector K-NN',
-        description: 'Cosine distance ranking against local botanical taxonomy vector embeddings in IndexedDB.',
-      },
-      {
-        step: 'IV',
-        name: 'CRDT Sync Queue',
-        description: 'Replicated event logs waiting for network discovery before peer synchronization.',
-      },
-    ],
-    codeSnippet: {
-      filename: 'engine/local-taxon-observation.ts',
-      language: 'typescript',
-      code: `interface LocalTaxonObservation {
-  observationId: string;
-  timestampIso: string;
-  coordinates: {
-    latitude: number;
-    longitude: number;
-    altitudeMeters: number;
-  };
-  embeddingVector: Float32Array; // 384-dimensional quantized float
-  candidateMatches: Array<{
-    taxonId: string;
-    scientificName: string;
-    family: string;
-    confidenceScore: number; // 0.00 - 1.00
-  }>;
-  syncState: 'LOCAL_DRAFT' | 'QUEUED_FOR_REPLICATION' | 'MERGED';
-  crdtVectorClock: Record<string, number>;
-}`,
-    },
-    links: {
-      github: 'https://github.com/OmkarD09/trailscribe',
-      accessStatus: 'public',
-      accessLabel: 'Open Source · Hacktoberfest',
-      accessNote:
-        'Zero-cloud naturalist companion PWA engineered for Hacktoberfest 2026 (Track: Touch Grass & Best Use of Gemma). Apache-2.0 licensed.',
-      inquirySubject: 'Early Access: TrailScribe Taxonomy Engine',
-    },
   },
   {
     id: 'resilify',
     title: 'Resilify',
-    tagline: 'AI-Assisted Dependency Resilience & Supply Chain Defense',
-    category: 'DevOps & Tooling · AST Analysis',
-    problem:
-      'Modern web apps rely on hundreds of transitive dependencies where a single breaking release, security flaw, or abandoned library halts production pipelines or introduces zero-day vulnerabilities.',
-    solution:
-      'Designed an AI-assisted dependency resilience and exit capsule engine using Gemma 4 and AST traversal to detect abandoned dependencies, inspect breaking API shifts, and generate deterministic migration capsules.',
-    architecture: [
-      'Static dependency graph topology and vulnerability traversal',
-      'AST inspection comparing upstream public signatures across releases',
-      'Deterministic verification harness running regression test suites',
-      'Gemma 4 migration capsule generator for automated library modernization',
+    date: 'Oct. 2026',
+    roleLabel: 'Team ImpactForge · Apache-2.0 License',
+    tagline: 'Evidence-backed Python dependency migration workflow pairing AST scanning, Gemma 4, and git worktree sandboxes.',
+    recognition: 'Top 15 / 180 teams, Hacktoberfest Hack Day Mumbai × ISTE KJSSE',
+    highlights: [
+      'Drove core implementation of Gemma 4 (gemma-4-26b-a4b-it) migration proposals grounded in live PyPI metadata and AST scans.',
+      'Built Python AST-based static scanning to locate affected imports and call sites inside upstream target rishrek/LinkWatch.',
+      'Integrated ExitGuard sandboxed execution and deterministic baseline-vs-candidate pytest verification with secret scrubbing.',
     ],
-    techStack: ['Python 3.12', 'Gemma 4', 'AST Analysis', 'Static Verification', 'GitHub Actions'],
-    contributions: [
-      'Constructed AST dependency analyzer detecting deprecated libraries and signature incompatibilities',
-      'Architected deterministic verification harness running test suites before and after migration capsules',
-      'Authored structured migration recipes for modernizing legacy dependencies to Python 3.12+ built-ins',
-    ],
-    metricsOrState: 'Developer Tooling Prototype · AST Compatibility Engine',
-    pipeline: [
+    stack: ['Python 3.12', 'Gemma 4', 'Google GenAI SDK', 'AST Analysis', 'Git Worktrees', 'Pytest'],
+    proofLine: '56 ExitGuard tests · Consolidated patch VERIFIED_SUCCESS (10/10)',
+    limitation: 'Tested on Python 3.12.10 (Windows-AMD64). Python 3.13 is explicitly recorded as NOT_RUN (absent on host).',
+    githubUrl: 'https://github.com/OmkarD09/H26_ImpactForge_Resilify',
+    interactivePrompt: 'Inspect ExitGuard capsule state',
+    states: [
       {
-        step: 'I',
-        name: 'Lockfile DAG',
-        description: 'Parses package lockfiles into a unified topological dependency graph.',
+        id: 'py312',
+        label: 'Python 3.12 Sandbox',
+        input: 'Consolidated LinkWatch migration patch run inside isolated worktree.',
+        modelAction: 'Gemma 4 proposes stdlib/drop-in replacements from AST citations.',
+        systemOutcome: 'VERIFIED_SUCCESS · 10/10',
+        tag: 'verified',
+        detail: 'Upstream LinkWatch working tree stays untouched and clean.',
       },
       {
-        step: 'II',
-        name: 'Export AST Diffing',
-        description: 'Compares upstream TypeScript typings across SemVer version increments.',
+        id: 'py313',
+        label: 'Python 3.13 Target',
+        input: 'Host machine lacks a Python 3.13 interpreter.',
+        modelAction: 'Skips compatibility claim instead of guessing.',
+        systemOutcome: 'NOT_RUN · Absent on host',
+        tag: 'unrun',
+        detail: 'Honesty invariant reports untested runtimes verbatim in the capsule.',
       },
       {
-        step: 'III',
-        name: 'Signature Collision',
-        description: 'Flags deprecated exports, reordered parameter signatures, and altered types.',
-      },
-      {
-        step: 'IV',
-        name: 'Codemod Synthesis',
-        description: 'Synthesizes surgical AST migrations with verification regression suites.',
-      },
-    ],
-    codeSnippet: {
-      filename: 'core/breaking-change-diagnostic.ts',
-      language: 'typescript',
-      code: `interface BreakingChangeDiagnostic {
-  targetPackage: string;
-  versionSpan: { fromVersion: string; toVersion: string };
-  affectedCallsites: Array<{
-    sourceFile: string;
-    line: number;
-    column: number;
-    deprecatedSymbol: string;
-    mutationType: 'REMOVED_EXPORT' | 'SIGNATURE_MISMATCH' | 'TYPE_RESTRICTION';
-  }>;
-  automatedCodemodAvailable: boolean;
-  recommendedSyntheticFix: string;
-  riskLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-}`,
-    },
-    links: {
-      github: 'https://github.com/OmkarD09/H26_ImpactForge_Resilify',
-      accessStatus: 'public',
-      accessLabel: 'Open Source · ImpactForge',
-      accessNote:
-        'AI-assisted dependency resilience and exit capsule engine engineered for ImpactForge Hackathon (Track 1: Gemma 4 Dependency Resilience).',
-      inquirySubject: 'Developer Preview Access: Resilify',
-    },
-  },
-  {
-    id: 'cashnudge',
-    title: 'CashNudge',
-    tagline: 'Invoice Risk Intelligence & AI Follow-Up Engine',
-    category: 'Fintech · Agentic Workflow',
-    problem:
-      'Freelancers and boutique engineering studios lose thousands annually in unpaid invoices and delayed collections due to awkward, manual follow-up timing and lack of client payment risk intelligence.',
-    solution:
-      'Created an AI-powered invoice risk assistant using Prior Labs TabPFN for tabular risk estimation on small historical ledgers and Google Gemma for drafting calibrated, relationship-preserving payment follow-ups.',
-    architecture: [
-      'Prior Labs TabPFN tabular model predicting late payment probability',
-      'Context-aware follow-up drafting using Google Gemma open weights',
-      'Direct Gmail compose and desktop mail client handoff via mailto:',
-      'Privacy-first in-memory workflow with zero persistent PII storage',
-    ],
-    techStack: ['Next.js', 'TypeScript', 'FastAPI', 'Prior Labs TabPFN', 'Google Gemma', 'Tailwind CSS'],
-    contributions: [
-      'Implemented tabular payment risk quantification using Prior Labs TabPFN on client payment histories',
-      'Built contextual follow-up generation using Google Gemma with risk-tiered tone adjustment',
-      'Designed privacy-first in-memory workflow with zero persistent PII storage and direct Gmail/mailto handoff',
-    ],
-    metricsOrState: 'System Prototype · Behavioral Risk Scoring & Follow-Up Workflow',
-    pipeline: [
-      {
-        step: 'I',
-        name: 'Ledger Ingestion',
-        description: 'Parses invoice aging and client settlement history without cloud persistence.',
-      },
-      {
-        step: 'II',
-        name: 'TabPFN Risk Model',
-        description: 'Quantifies late payment probability via tabular prior-data fitted networks.',
-      },
-      {
-        step: 'III',
-        name: 'Gemma Follow-Up',
-        description: 'Drafts calibrated, context-sensitive follow-up messages based on risk tier.',
-      },
-      {
-        step: 'IV',
-        name: 'Mail Handoff',
-        description: 'Pre-populates recipient and drafted body directly into user Gmail compose.',
+        id: 'no-key',
+        label: 'Missing API Key',
+        input: 'GEMINI_API_KEY and GOOGLE_API_KEY are unset.',
+        modelAction: 'Live advisor step skipped without crashing.',
+        systemOutcome: 'CREDENTIALS_MISSING',
+        tag: 'review',
+        detail: 'Secrets are scrubbed from stdout, stderr, and artifacts.',
       },
     ],
-    codeSnippet: {
-      filename: 'services/invoice-risk-model.ts',
-      language: 'typescript',
-      code: `interface InvoiceRiskAssessment {
-  invoiceId: string;
-  counterpartyId: string;
-  amountCents: number;
-  daysPastDue: number;
-  predictedDefaultRisk: number; // 0.00 - 1.00 probability score
-  escalationState: 'COURTESY_REMINDER' | 'ACCOUNT_REVIEW' | 'DIRECT_ESCALATION';
-  optimalChannel: 'EMAIL' | 'SMS' | 'ACCOUNTANT_PING';
-  dispatchTimingUtc: string;
-  reconciliationWebhookId?: string;
-}`,
-    },
-    links: {
-      github: 'https://github.com/OmkarD09/CashNudge',
-      accessStatus: 'public',
-      accessLabel: 'Open Source · GitHub',
-      accessNote:
-        'AI-powered invoice risk estimation and payment follow-up assistant built with TabPFN, Gemma, FastAPI, and Next.js.',
-      inquirySubject: 'Architecture Briefing: CashNudge',
-    },
   },
   {
     id: 'jantrack-mumbai',
     title: 'JanTrack Mumbai',
-    tagline: 'Civic Awareness & Candidate Transparency Platform',
-    category: 'Civic Tech · Public Data Infrastructure',
-    problem:
-      'Municipal electoral data, candidate criminal disclosures, and ward-level budget allocations in Mumbai are buried in opaque PDF scans, preventing citizens from making informed voting decisions.',
-    solution:
-      'Engineered a digital report card for Mumbai election candidates that consolidates public disclosures into searchable profiles, tracks promises across 227 wards, and generates AI-powered civic insights.',
-    architecture: [
-      'Automated sync engine normalizing election filings and candidate disclosures',
-      'Normalized schema modeling candidate assets, liabilities, and legal disclosures',
-      'Ward-level geospatial mapping covering 227 municipal wards',
-      'Lightweight server and client architecture with Gemini AI civic summaries',
+    date: 'Jan. to Feb. 2026',
+    roleLabel: 'Team Lead · 4-member team',
+    tagline: 'Civic transparency platform indexing 1,578+ Mumbai candidate profiles across all 227 municipal wards.',
+    recognition: 'Final Round, GDG College Hackathon',
+    highlights: [
+      'Led a 4-member team coordinating API design, database schemas, and end-to-end delivery of search and comparison flows.',
+      'Architected React 19 interfaces with Express v5 REST APIs and hybrid MongoDB Atlas / PostgreSQL + Drizzle workflows.',
+      'Integrated Gemini-powered “Jan Sahayak” citizen assistance, Leaflet ward maps, and geotagged civic issue reporting.',
     ],
-    techStack: ['React 19', 'TypeScript', 'Node.js', 'Express', 'MongoDB / Drizzle', 'Gemini AI'],
-    contributions: [
-      'Constructed public disclosure ingestion pipeline normalizing candidate criminal, asset, and educational records',
-      'Implemented ward-level civic report cards tracking candidate promises across Mumbai municipal wards',
-      'Engineered Gemini AI integration for objective, non-partisan candidate background summaries',
+    stack: ['React 19', 'Node.js', 'Express v5', 'MongoDB Atlas', 'PostgreSQL', 'Drizzle ORM', 'Leaflet', 'Gemini AI'],
+    proofLine: '1,578+ candidates · 227 wards · 1,600+ promises · Live Vercel demo',
+    limitation: 'README marks Helmet.js, rate limiting, CSRF, full audit logging, and Redis sessions as planned next steps.',
+    githubUrl: 'https://github.com/OmkarD09/JanTrack-Mumbai',
+    liveUrl: 'https://jantrack-mumbai.vercel.app',
+    interactivePrompt: 'Inspect platform architecture layers',
+    states: [
+      {
+        id: 'data',
+        label: 'Dual Database',
+        input: 'Candidate profiles & civic issues vs. authenticated admin accounts.',
+        modelAction: 'MongoDB Atlas stores civic records; PostgreSQL + Drizzle handles auth.',
+        systemOutcome: 'SEPARATED STORES',
+        tag: 'verified',
+        detail: 'Python sync scripts normalize records before serving ward filters.',
+      },
+      {
+        id: 'mfa',
+        label: 'Admin MFA',
+        input: 'Sub-admin attempts privileged dashboard sign-in.',
+        modelAction: 'Password (scrypt), face-api.js check, and Resend email OTP.',
+        systemOutcome: 'MULTI-LAYER AUTH',
+        tag: 'verified',
+        detail: 'Main admin uses password + OTP; sub-admins add face verification.',
+      },
+      {
+        id: 'roadmap',
+        label: 'Security Roadmap',
+        input: 'Helmet.js, CSRF tokens, rate limiting, and Redis sessions.',
+        modelAction: 'Not yet implemented in the current release.',
+        systemOutcome: 'PLANNED · Not claimed done',
+        tag: 'unrun',
+        detail: 'Listed transparently under Phase 2 in the public README.',
+      },
     ],
-    metricsOrState: 'Public Civic Initiative · Open Data Infrastructure in Development',
-    pipeline: [
+  },
+  {
+    id: 'trailscribe',
+    title: 'TrailScribe',
+    date: 'Oct. 2026',
+    roleLabel: 'Original repository · Apache-2.0 (README)',
+    tagline: 'Offline-first naturalist field companion PWA powered by Gemma 2:2B and local vector search.',
+    recognition: 'Hacktoberfest 2026 · Touch Grass & Best Use of Gemma',
+    highlights: [
+      'Built an 11-view local-first PWA using Dexie.js IndexedDB persistence and optional Supabase sync when back online.',
+      'Designed a triple-tier Gemma runner (cloud API, local Ollama gemma2:2b, heuristic fallback) plus 384D cosine search.',
+      'Added NOAA spherical-astronomy dusk turnaround HUD, 48.2 kHz spectrogram, and Darwin Core / GeoJSON / GPX / KML / CSV export.',
+    ],
+    stack: ['TypeScript', 'PWA', 'Dexie.js', 'Gemma 2:2B', 'Ollama', 'Leaflet', 'Web Audio API', 'Supabase'],
+    proofLine: '15/15 backend data tests · 11/11 wildlife vision tests',
+    limitation: 'Self-signed localhost SSL required for camera/mic/GPS APIs; SPDX LICENSE file not yet detected by GitHub API.',
+    githubUrl: 'https://github.com/OmkarD09/trailscribe',
+    interactivePrompt: 'Inspect triple-tier offline dispatch',
+    states: [
       {
-        step: 'I',
-        name: 'Affidavit OCR',
-        description: 'Automated ingestion pipeline parsing official scanned election disclosures.',
+        id: 'offline',
+        label: 'Zero Signal',
+        input: 'Explorer logs a bird sighting deep off-grid with no cellular service.',
+        modelAction: 'Routes inference to local Ollama gemma2:2b or heuristic fallback.',
+        systemOutcome: 'SAVED IN INDEXEDDB',
+        tag: 'verified',
+        detail: 'GPS coordinates never leave the device; queued for optional later sync.',
       },
       {
-        step: 'II',
-        name: 'Schema Normalization',
-        description: 'Extracts verified criminal affidavits, educational history, and asset records.',
-      },
-      {
-        step: 'III',
-        name: 'Geospatial Ward Linker',
-        description: 'Maps electoral candidates to municipal ward boundary GIS coordinates.',
-      },
-      {
-        step: 'IV',
-        name: 'Edge Cache SSR',
-        description: 'Serves pre-rendered candidate profiles via edge caching optimized for high-latency mobile networks.',
+        id: 'export',
+        label: 'Scientific Export',
+        input: 'Naturalist exports session observations for biodiversity archives.',
+        modelAction: 'Formats structured binomial, abundance, and habitat fields.',
+        systemOutcome: '5 OPEN FORMATS',
+        tag: 'verified',
+        detail: 'Exports Darwin Core, GeoJSON, GPX 1.1, KML 2.2, and CSV.',
       },
     ],
-    codeSnippet: {
-      filename: 'schemas/candidate-disclosure.ts',
-      language: 'typescript',
-      code: `interface CandidateDisclosureProfile {
-  candidateId: string;
-  fullName: string;
-  electoralWard: string;
-  affidavitFilingYear: number;
-  legalDisclosures: {
-    pendingCriminalCases: number;
-    convictionCount: number;
-    caseCategories: string[];
-  };
-  financials: {
-    declaredMovableAssetsInr: number;
-    declaredImmovableAssetsInr: number;
-    totalLiabilitiesInr: number;
-  };
-  wardCivicReportCard: {
-    allocatedBudgetInr: number;
-    utilizedBudgetInr: number;
-    potholeGrievanceResolutionRate: number;
-  };
-}`,
-    },
-    links: {
-      github: 'https://github.com/OmkarD09/JanTrack-Mumbai',
-      accessStatus: 'in-development',
-      accessLabel: 'Public Civic Initiative · Open Source',
-      accessNote:
-        'Civic open-data infrastructure and OCR parsing models for municipal disclosures. Contributions and civic partnership inquiries are welcomed.',
-      inquirySubject: 'Civic Collab: JanTrack Mumbai',
-    },
+  },
+  {
+    id: 'cashnudge',
+    title: 'CashNudge',
+    date: 'Oct. 2026',
+    roleLabel: 'Original repository',
+    tagline: 'Privacy-first invoice late-payment risk estimation and human-in-the-loop follow-up drafting.',
+    highlights: [
+      'Parses CSV invoice ledgers strictly in memory with zero database persistence, stripping client names and IDs before scoring.',
+      'Pairs Prior Labs TabPFN risk estimation with explicitly labeled Gemma drafting modes (mock, Ollama, hosted).',
+      'Hands off editable drafts to Gmail Compose or mailto: with zero SMTP server or automated sending.',
+    ],
+    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python', 'TabPFN', 'Google Gemma', 'Vitest'],
+    proofLine: '98 automated tests (64 pytest + 34 Vitest)',
+    limitation: 'Small-ledger TabPFN outputs are probabilistic indicators, not payment guarantees; no license file listed on GitHub.',
+    githubUrl: 'https://github.com/OmkarD09/CashNudge',
+    interactivePrompt: 'Inspect privacy & send boundary',
+    states: [
+      {
+        id: 'strip',
+        label: 'CSV to TabPFN',
+        input: 'Ledger row includes client_name, invoice_id, amount, and aging.',
+        modelAction: 'Feature extractor strips identifying strings before scoring.',
+        systemOutcome: 'PII STRIPPED · In-memory',
+        tag: 'verified',
+        detail: 'Uploaded files are discarded immediately after the response.',
+      },
+      {
+        id: 'send',
+        label: 'Email Dispatch',
+        input: 'User finishes editing a Gemma-drafted overdue reminder.',
+        modelAction: 'Encodes safe Gmail Compose URL or mailto: link.',
+        systemOutcome: 'HUMAN SEND ONLY',
+        tag: 'review',
+        detail: 'Zero backend SMTP credentials exist in the codebase by design.',
+      },
+    ],
   },
 ];
 
-export const CAPABILITIES = [
+/**
+ * Honestly scoped open-source involvement verified via GitHub API on 2026-12-26.
+ * PR #632 on accordproject/apap is verified open; Nest, precogly, and SkillBot are
+ * accurately represented as forked / exploring without fabricating merged PR counts.
+ */
+export const OPEN_SOURCE: OpenSourceItem[] = [
   {
-    area: 'Full-Stack Architecture',
-    statement:
-      'Designing scalable distributed frontends, server-rendered application boundaries, and resilient backend pipelines designed for low-latency responsiveness under scale.',
-    technologies: ['Next.js App Router', 'React 19', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+    id: 'apap',
+    repo: 'accordproject/apap',
+    org: 'Accord Project',
+    status: 'Open PR #632',
+    statusTone: 'active',
+    description: 'Agreement Protocol runtime and MCP server.',
+    detail: 'Submitted PR #632: fix(mcp): evict expired idle sessions before reuse.',
+    url: 'https://github.com/accordproject/apap/pull/632',
+    linkLabel: 'View PR #632',
   },
   {
-    area: 'Agentic AI & LLM Systems',
-    statement:
-      'Moving beyond generic chat wrappers to build deterministic, tool-augmented agents, edge embeddings, and structured schema pipelines with zero hallucination tolerance.',
-    technologies: ['LLM Orchestration', 'Local Embeddings (WASM)', 'RAG Architecture', 'Structured Outputs', 'Audio Pipelines'],
+    id: 'owasp-nest',
+    repo: 'OWASP/Nest',
+    org: 'OWASP',
+    status: 'Exploring & forked',
+    statusTone: 'onboarding',
+    description: 'Your gateway to OWASP chapters, projects, and community tooling.',
+    detail: 'Active fork synced to study architecture and contribute in security open source.',
+    url: 'https://github.com/OmkarD09/Nest',
+    linkLabel: 'View fork',
   },
   {
-    area: 'Product Craft & Systems',
-    statement:
-      'Executing distinctive art-directed interfaces with editorial typography, physical micro-motion, strict accessibility compliance, and zero generic boilerplate.',
-    technologies: ['Design Tokens', 'Motion for React', '14.8:1 Contrast Ratio', 'Performance Tuning', 'Component Architecture'],
+    id: 'precogly',
+    repo: 'precogly/precogly',
+    org: 'Precogly / OWASP Ecosystem',
+    status: 'Exploring & forked',
+    statusTone: 'onboarding',
+    description: 'Open-source threat modeling platform.',
+    detail: 'Forked codebase being explored alongside security engineering workflows.',
+    url: 'https://github.com/OmkarD09/precogly',
+    linkLabel: 'View fork',
   },
   {
-    area: 'Developer Tooling & Infrastructure',
-    statement:
-      'Authoring CLI runtimes, AST codemod analyzers, and developer infrastructure that turn complex engineering hurdles into straightforward workflows.',
-    technologies: ['AST Parsing (SWC/Babel)', 'Static Analysis', 'GitHub Actions', 'WASM Runtime', 'Docker'],
+    id: 'skillbot',
+    repo: 'AOSSIE-Org/SkillBot',
+    org: 'AOSSIE',
+    status: 'Exploring & forked',
+    statusTone: 'onboarding',
+    description: 'Local Discord assistant answering developer queries from repo-specific docs.',
+    detail: 'Forked repository matching local-first AI developer-assistant interests.',
+    url: 'https://github.com/OmkarD09/SkillBot',
+    linkLabel: 'View fork',
+  },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    rank: '5th Place',
+    event: 'SIH Internal Hackathon 2026',
+    scale: '80+ competing teams',
+    project: 'SwasthyaVaani',
+    projectId: 'swasthyavaani',
+  },
+  {
+    rank: 'Top 15',
+    event: 'Hacktoberfest Hack Day Mumbai × ISTE KJSSE',
+    scale: '180 competing teams',
+    project: 'Resilify',
+    projectId: 'resilify',
+  },
+  {
+    rank: 'Final Round',
+    event: 'GDG College Hackathon',
+    scale: 'Civic transparency build',
+    project: 'JanTrack Mumbai',
+    projectId: 'jantrack-mumbai',
+  },
+];
+
+export const LEADERSHIP: LeadershipItem[] = [
+  {
+    role: 'Senior Coordinator',
+    period: 'SIH 2026',
+    context: 'Smart India Hackathon Campus Coordination',
+    impact: 'Coordinating teams, scheduling, and hackathon execution across participating squads.',
+  },
+  {
+    role: 'Tech Lead',
+    period: '2025 to Present',
+    context: 'Hackathon Engineering Teams',
+    impact: 'Leading architecture, API contracts, database design, and end-to-end delivery (including a 4-member team on JanTrack Mumbai).',
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    category: 'Languages',
+    items: ['Python', 'JavaScript (ES6+)', 'TypeScript', 'SQL', 'C++', 'HTML5', 'CSS3'],
+  },
+  {
+    category: 'Frontend',
+    items: ['React', 'Next.js', 'Vite', 'Tailwind CSS'],
+  },
+  {
+    category: 'Backend & APIs',
+    items: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'Third-Party API Integration'],
+  },
+  {
+    category: 'AI, Models & Safety',
+    items: ['LLM APIs', 'RAG', 'AI Orchestration', 'Structured Extraction', 'OCR', 'Speech AI', 'Prompt Safety', 'Gemini', 'Groq', 'Sarvam AI', 'Gemma 4', 'TabPFN'],
+  },
+  {
+    category: 'Databases & Tools',
+    items: ['PostgreSQL', 'pgvector', 'MongoDB', 'SQLite', 'Supabase', 'Ollama', 'Docker', 'Git', 'GitHub', 'Postman'],
   },
 ];
