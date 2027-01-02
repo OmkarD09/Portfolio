@@ -73,8 +73,8 @@ export const OWNER = {
   xUrl: 'https://x.com/OmkarD09',
   instagramUrl: 'https://www.instagram.com/heyrakmo/',
   instagramHandle: 'heyrakmo',
-  publicReposCount: 32,
-  verifiedDate: 'December 2026',
+  publicReposCount: 34,
+  verifiedDate: 'January 2027',
   heroSummary:
     'Computer Engineering student in Mumbai building full-stack platforms, deterministic AI pipelines, and developer tooling.',
 } as const;
@@ -381,21 +381,47 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 /**
- * Honestly scoped open-source involvement verified via GitHub API on 2026-12-26.
- * PR #632 on accordproject/apap is verified open; Nest, precogly, and SkillBot are
- * accurately represented as forked / exploring without fabricating merged PR counts.
+ * Verified open-source activity via GitHub API on 2027-01-02.
+ * PR #632 on accordproject/apap is merged; lusor-ai/lusor #355 landed on main
+ * via Lusor's internal-first catalog flow (commit 3ce37657); SkillBot #154 is open.
+ * Nest and precogly are accurately represented as forked / exploring.
  */
 export const OPEN_SOURCE: OpenSourceItem[] = [
   {
     id: 'apap',
     repo: 'accordproject/apap',
     org: 'Accord Project',
-    status: 'Open PR #632',
+    status: 'Merged PR #632',
     statusTone: 'active',
     description: 'Agreement Protocol runtime and MCP server.',
-    detail: 'Submitted PR #632: fix(mcp): evict expired idle sessions before reuse.',
+    detail:
+      'Merged PR #632 (fix(mcp): evict expired idle sessions before reuse, +172/-22, closing #631) on Dec. 31, 2026, plus 4 PR reviews (#483, #595, #607, #694).',
     url: 'https://github.com/accordproject/apap/pull/632',
     linkLabel: 'View PR #632',
+  },
+  {
+    id: 'lusor',
+    repo: 'lusor-ai/lusor',
+    org: 'Lusor AI',
+    status: 'Landed on main',
+    statusTone: 'active',
+    description: 'Cloud mobile devices and automation skills for AI agents.',
+    detail:
+      'PR #355 (Android 16 Instagram search, tabs, Reels, and comments guide, +66/-0) landed on main in commit 3ce37657 via Lusor’s catalog flow. Open bug report on lusor-ai/phone-cli #120.',
+    url: 'https://github.com/lusor-ai/lusor/commit/3ce376576dafd8ee0b19c0ebc88f8979961a032f',
+    linkLabel: 'View commit',
+  },
+  {
+    id: 'skillbot',
+    repo: 'AOSSIE-Org/SkillBot',
+    org: 'AOSSIE',
+    status: 'Open PR #154',
+    statusTone: 'active',
+    description: 'Local Discord assistant answering developer queries from repo-specific docs.',
+    detail:
+      'Filed bug #153 and opened PR #154 (fix(msstore): ignore unrelated Store package families such as Store Python, +79/-1), plus 2 PR reviews (#131, #146).',
+    url: 'https://github.com/AOSSIE-Org/SkillBot/pull/154',
+    linkLabel: 'View PR #154',
   },
   {
     id: 'owasp-nest',
@@ -417,17 +443,6 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
     description: 'Open-source threat modeling platform.',
     detail: 'Forked codebase being explored alongside security engineering workflows.',
     url: 'https://github.com/OmkarD09/precogly',
-    linkLabel: 'View fork',
-  },
-  {
-    id: 'skillbot',
-    repo: 'AOSSIE-Org/SkillBot',
-    org: 'AOSSIE',
-    status: 'Exploring & forked',
-    statusTone: 'onboarding',
-    description: 'Local Discord assistant answering developer queries from repo-specific docs.',
-    detail: 'Forked repository matching local-first AI developer-assistant interests.',
-    url: 'https://github.com/OmkarD09/SkillBot',
     linkLabel: 'View fork',
   },
 ];

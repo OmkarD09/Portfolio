@@ -59,7 +59,7 @@ export function OpenSourceSection() {
           </h2>
         </div>
         <p className="lg:col-span-5 m-0 text-base sm:text-lg leading-[1.55] text-lime-ink max-w-[44ch] lg:justify-self-end">
-          Just getting started in open source: actively shipping fixes and exploring large codebases across agreement runtimes, security, and developer tooling.
+          Merged fixes, upstream reviews, bug reports, and active forks across agreement runtimes, mobile agent tooling, local AI assistants, and security platforms.
         </p>
       </div>
 
